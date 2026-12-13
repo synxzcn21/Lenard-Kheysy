@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THREAD Studio admin dashboard demo">
+  <title>THREAD — Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a class="brand" href="#">THREAD<span>.</span></a>
+      <p class="eyebrow">STORE MANAGEMENT</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to manage your store.</p>
+      <form id="login-form">
+        <label>Email address<input id="login-email" type="email" autocomplete="username" required placeholder="admin@thread.com"></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+        <p class="error" id="login-error" role="alert"></p>
+        <button class="btn primary wide" type="submit">Log in to dashboard</button>
+      </form>
+      <div class="demo-credentials"><strong>Demo credentials</strong><br>Email: admin@thread.com<br>Password: thread123</div>
+      <p class="fine">Frontend demonstration only — not secure for real customer or payment data.</p>
+    </div>
+  </section>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">THREAD<span>.</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="overview">▦ <span>Overview</span></button>
+        <button class="nav-link" data-page="products">◇ <span>Products</span></button>
+        <button class="nav-link" data-page="orders">▤ <span>Orders</span></button>
+        <button class="nav-link" data-page="customers">♙ <span>Customers</span></button>
+        <button class="nav-link" data-page="inventory">▧ <span>Inventory</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-chip"><div class="avatar">A</div><div><strong>Store Admin</strong><small>Administrator</small></div></div>
+        <button class="nav-link logout" id="logout-btn">↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">THREAD STUDIO</span><strong id="top-title">Overview</strong></div>
+        <div class="top-right"><span class="status-dot"></span><span>Demo store</span><span class="top-avatar">A</span></div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-overview">
+          <div class="page-heading"><div><p class="eyebrow">YOUR STORE AT A GLANCE</p><h1>Overview</h1><p class="muted">Here’s what’s happening with THREAD today.</p></div><button class="btn" id="reset-demo">Reset demo data</button></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="panel">
+            <div class="panel-heading"><div><h2>Recent orders</h2><p class="muted">Latest customer purchases</p></div><button class="text-btn" data-goto="orders">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="recent-orders"></tbody></table></div>
+          </div>
+          <div class="panel quick-panel"><div><h2>Store management</h2><p class="muted">Keep your catalog and orders up to date.</p></div><div class="quick-actions"><button class="btn" data-goto="products">Manage products</button><button class="btn" data-goto="orders">Review orders</button></div></div>
+        </section>
+
+        <section class="page" id="page-products">
+          <div class="page-heading"><div><p class="eyebrow">YOUR CATALOG</p><h1>Products</h1><p class="muted">Add, edit, and organize your collection.</p></div><button class="btn primary" id="add-product">＋ Add product</button></div>
+          <div class="panel"><div class="toolbar"><input id="product-search" type="search" placeholder="Search products…"><select id="product-filter"><option value="all">All categories</option><option>Women</option><option>Men</option><option>Accessories</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-orders">
+          <div class="page-heading"><div><p class="eyebrow">CUSTOMER PURCHASES</p><h1>Orders</h1><p class="muted">Review purchases and update fulfillment status.</p></div></div>
+          <div class="panel"><div class="toolbar"><input id="order-search" type="search" placeholder="Search order or customer…"><select id="order-filter"><option value="all">All statuses</option><option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-customers">
+          <div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h1>Customers</h1><p class="muted">A simple view of your store’s customers.</p></div></div>
+          <div class="panel"><div class="toolbar"><input id="customer-search" type="search" placeholder="Search customers…"></div><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>ORDERS</th><th>TOTAL SPENT</th></tr></thead><tbody id="customers-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-inventory">
+          <div class="page-heading"><div><p class="eyebrow">STOCK CONTROL</p><h1>Inventory</h1><p class="muted">Monitor product quantities and low-stock items.</p></div></div>
+          <div class="stats-grid" id="inventory-stats"></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>STOCK</th><th>STOCK LEVEL</th><th>UPDATE</th></tr></thead><tbody id="inventory-table"></tbody></table></div></div>
+        </section>
+      </div>
+      <footer>© <span id="year"></span> THREAD STUDIO <span>ADMIN DEMO</span></footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card"><button class="modal-x" id="close-product-modal" aria-label="Close">×</button><p class="eyebrow">CATALOG MANAGEMENT</p><h2 id="product-modal-title">Add product</h2>
+      <form id="product-form">
+        <input type="hidden" id="edit-product-id">
+        <label>Product name<input id="p-name" required maxlength="70" placeholder="Everyday Cotton Tee"></label>
+        <div class="form-row"><label>Category<select id="p-category"><option>Women</option><option>Men</option><option>Accessories</option></select></label><label>Price (USD)<input id="p-price" type="number" min="0" step=".01" required></label></div>
+        <div class="form-row"><label>Stock quantity<input id="p-stock" type="number" min="0" step="1" required></label><label>SKU<input id="p-sku" maxlength="24" required placeholder="THR-001"></label></div>
+        <label>Image URL (optional)<input id="p-image" type="url" placeholder="https://…"></label>
+        <p class="error" id="product-error"></p><div class="modal-actions"><button type="button" class="btn" id="cancel-product">Cancel</button><button class="btn primary" type="submit">Save product</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
